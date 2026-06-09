@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Socket.IO Chat</title>
+
+  <!-- CSS File -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="aurora aurora--one"></div>
+  <div class="aurora aurora--two"></div>
+
+  <main class="chat-shell" id="chatApp">
+    <section class="hero-card">
+      <div>
+        <p class="eyebrow">Realtime conversation studio</p>
+        <h1>Socket.IO Chat</h1>
+        <p class="hero-copy">Live chat with username onboarding, MongoDB history, and a cleaner interface built for actual use.</p>
+      </div>
+
+      <div class="status-stack">
+        <div class="status-pill" aria-live="polite">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Connecting...</span>
+        </div>
+        <div class="user-chip">
+          <span>Signed in as</span>
+          <strong id="display-name">Guest</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat-card">
+      <div class="chat-card__header">
+        <div>
+          <p class="section-label">Live room</p>
+          <h2>Messages</h2>
+        </div>
+        <p class="helper-text">History is restored from MongoDB whenever you reload the page.</p>
+      </div>
+
+      <ul id="messages" class="messages" aria-live="polite" aria-relevant="additions"></ul>
+
+      <form id="message-form" class="composer">
+        <label class="sr-only" for="message-input">Message</label>
+        <input id="message-input" type="text" placeholder="Write your message..." autocomplete="off" maxlength="400" />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal" id="name-modal" role="dialog" aria-modal="true" aria-labelledby="name-modal-title" aria-describedby="name-modal-copy" hidden>
+    <div class="modal__backdrop"></div>
+    <form class="modal__panel" id="name-form">
+      <p class="section-label">Join the room</p>
+      <h2 id="name-modal-title">What should everyone call you?</h2>
+      <p id="name-modal-copy" class="modal__copy">Pick a display name so your messages feel personal and stay attached to the chat history.</p>
+
+      <label for="name-input">Display name</label>
+      <input id="name-input" type="text" placeholder="e.g. Rayyan" maxlength="24" autocomplete="nickname" required />
+
+      <button type="submit">Enter chat</button>
+      <p class="modal__fineprint">Your name is stored locally in this browser for convenience.</p>
+    </form>
+  </div>
+
+  <!-- Socket.IO Client -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- JS File -->
+  <script src="client.js"></script>
+
+</body>
+</html>
